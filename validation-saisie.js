@@ -34,7 +34,7 @@ function onlyDigits(input) {
 
 
 // ============================================================
-// Exemple d'utilisation dans un formulaire HTML :
+// Exemple d'utilisation dans un formulaire HTML sans fichier JS:
 
             <label>Nom et prenom (Figurant sur la carte) </label>
             <input type="text" oninput="this.value = this.value.replace(/[^a-zA-Z]/g,'') "name="nom" placeholder="Dupont axel" required />
