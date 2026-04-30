@@ -35,9 +35,21 @@ function onlyDigits(input) {
 
 // ============================================================
 // Exemple d'utilisation dans un formulaire HTML :
-//
-// <input type="text" oninput="onlyLetters(this)"     name="nom"       />
-// <input type="text" oninput="formatCardNumber(this)" name="numero_cb" maxlength="19" />
-// <input type="text" oninput="formatExpiry(this)"    name="expiry"    maxlength="5"  />
-// <input type="text" oninput="onlyDigits(this)"      name="cvv"       maxlength="3"  />
+
+            <label>Nom et prenom (Figurant sur la carte) </label>
+            <input type="text" oninput="this.value = this.value.replace(/[^a-zA-Z]/g,'') "name="nom" placeholder="Dupont axel" required />
+          </div>
+          <div class="field-group">
+            <label>Numéro de carte</label>
+            <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g,'').match(/.{1,4}/g)?.join(' ') || '' " name="numero_cb" placeholder="1234 5678 9012 3456" maxlength="19" required />
+          </div>
+          <div class="fields-row">
+            <div class="field-group">
+              <label>Mois / Année</label>
+              <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g,'').match(/.{1,2}/g)?.join('/') || '' " name="expiry"  placeholder="MM/AA" maxlength="5" required />
+            </div>
+            <div class="field-group">
+              <label>CVV</label>
+              <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g,'')" name="cvv"  placeholder="123" maxlength="3" required />
+            </div>
 // ============================================================
